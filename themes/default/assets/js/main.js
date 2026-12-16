@@ -53,10 +53,10 @@ function updateQueryParamsForSpecsUrl(element) {
 }
 
 function showFirstSpecContent() {
-    let elem = $('li.spec-name:visible:first');
+    let elem = $('li.spec-name').filter(':visible').first();
     updateQueryParamsForSpecsUrl(elem.parent()[0])
-    elem.click();
-    if ($('li.spec-name:visible:first').length === 0) {
+    elem.trigger('click');
+    if ($('li.spec-name').filter(':visible').length === 0) {
         $('#specificationContainer').hide();
     }
 }
@@ -116,16 +116,16 @@ function createDate(hours, minutes, seconds) {
 }
 
 function sortSpecsByName(sortingOrder) {
-    return $('#listOfSpecifications ul#scenarios a').sort(function (leftSpec, rightSpec) {
+    return $($('#listOfSpecifications ul#scenarios a').get().sort(function (leftSpec, rightSpec) {
         if (isDescendingOrder(sortingOrder))
             return $(leftSpec).find('.spec-name span:nth-child(1)').text() > $(rightSpec).find('.spec-name span:nth-child(1)').text() ? -1 : 1;
         else
             return $(leftSpec).find('.spec-name span:nth-child(1)').text() < $(rightSpec).find('.spec-name span:nth-child(1)').text() ? -1 : 1;
-    });
+    }));
 }
 
 function sortSpecsByExecutionTime(sortingOrder) {
-    return $('#listOfSpecifications ul#scenarios a').sort(function (leftSpec, rightSpec) {
+    return $($('#listOfSpecifications ul#scenarios a').get().sort(function (leftSpec, rightSpec) {
         var leftSpecTime = $(leftSpec).find('.spec-name span:nth-child(2)').text().split(':');
         var rightSpecTime = $(rightSpec).find('.spec-name span:nth-child(2)').text().split(':');
         var leftDate = createDate.apply(null, leftSpecTime.map(time => parseInt(time)));
@@ -135,7 +135,7 @@ function sortSpecsByExecutionTime(sortingOrder) {
             return leftDate > rightDate ? -1 : 1;
         else
             return leftDate < rightDate ? -1 : 1;
-    });
+    }));
 }
 
 function toggleSortIcons(element, sortingOrder) {
@@ -215,7 +215,7 @@ class ScenarioVisibilityManager {
     }
 
     attachRowSelectionHandlers() {
-        $(SELECTORS.ROW_SELECTOR).click((e) => {
+        $(SELECTORS.ROW_SELECTOR).on('click', (e) => {
             var $clickedRow = $(e.currentTarget);
             var $table = $clickedRow.closest('table');
             var isScenarioTable = $table.hasClass('scenario-data-table');
@@ -367,7 +367,7 @@ var initializers = {
                     $(this).addClass('active');
                 }
             });
-            if ($('li.spec-name:visible:first').length === 0) {
+            if ($('li.spec-name').filter(':visible').length === 0) {
                 $('#specificationContainer').hide();
             }
         } else {
@@ -390,7 +390,7 @@ var initializers = {
                 $(this).removeClass('active');
             });
         };
-        $('.spec-filter, #pie-chart path.shadow').click(function () {
+        $('.spec-filter, #pie-chart path.shadow').on('click', function () {
             resetState();
             var status = $(this).data('status');
             dataStore.insertItem('FilterStatus', status);
@@ -398,7 +398,7 @@ var initializers = {
             showFirstSpecContent();
             $(this).addClass('active');
         });
-        $('.total-specs').click(function () {
+        $('.total-specs').on('click', function () {
             resetState();
             resetSidebar();
             dataStore.removeItem('FilterStatus');
@@ -409,14 +409,14 @@ var initializers = {
         });
     },
     "registerModals": function () {
-        $('.modal-link').click(openModal);
-        $(document).keydown(function (e) {
+        $('.modal-link').on('click', openModal);
+        $(document).on('keydown', function (e) {
             if (e.keyCode == 27) closeModal();
         })
-        $('.close').click(closeModal)
+        $('.close').on('click', closeModal)
     },
     "registerConceptToggle": function () {
-        $('.concept').click(function () {
+        $('.concept').on('click', function () {
             var conceptSteps = $(this).next('.concept-steps');
             var iconClass = $(conceptSteps).is(':visible') ? "plus" : "minus";
             $(conceptSteps).fadeToggle('fast', 'linear');
@@ -424,7 +424,7 @@ var initializers = {
         });
     },
     "registerMessageToggle": function () {
-        $('.message-container i.fa').click(function () {
+        $('.message-container i.fa').on('click', function () {
             var messages = $(this).next('.messages');
             var iconClass = messages.is(':visible') ? "plus" : "minus";
             messages.fadeToggle('fast', 'linear');
@@ -432,14 +432,14 @@ var initializers = {
         });
     },
     "registerErrorContainerToggle": function () {
-        $(".error-container .toggle-show").click(function () {
+        $(".error-container .toggle-show").on('click', function () {
             var self = $(this);
             self.next('.exception-container').stop().toggleClass('hidden');
             self.text(self.text().indexOf("Show") > 0 ? "[Hide details]" : "[Show details]");
         });
     },
     "registerSearch": function () {
-        $('#searchSpecifications').change(function () {
+        $('#searchSpecifications').on('change', function () {
             searchText = $(this).val().trim();
             if (searchText.length == 0) {
                 dataStore.removeItem('SearchText');
@@ -476,7 +476,7 @@ var initializers = {
                 return '<div class="autocomplete-suggestion" data-value="' + item[0] + '"><i class="fa fa-' + iconClass + '" aria-hidden="true"></i>&nbsp;' + item[0] + '</div>';
             },
             onSelect: function (e, term, item) {
-                $('#searchSpecifications').val($(item).data('value')).change();
+                $('#searchSpecifications').val($(item).data('value')).trigger('change');
             }
         });
     },
@@ -500,7 +500,7 @@ var initializers = {
         }
     },
     "initSpecsSorting": function () {
-        $('.specs-sorting .sort').click(function () {
+        $('.specs-sorting .sort').on('click', function () {
             const sortBy = $(this).data('sort-by');
             var sortingOrder = dataStore.get(sortBy);
             sortingOrder = sortingOrder === SORTING_ORDER.ASC ? SORTING_ORDER.DESC : SORTING_ORDER.ASC;
