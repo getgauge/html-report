@@ -359,6 +359,11 @@ class ScenarioVisibilityManager {
 }
 
 var initializers = {
+    "initializeLightbox": function () {
+        if (window.lightbox) {
+            lightbox.option({ sanitizeTitle: true, disableScrolling: true });
+        }
+    },
     "initializeFilters": function () {
         if (dataStore.get('FilterStatus')) {
             filterSpecList(dataStore.get('FilterStatus'));

@@ -31,6 +31,7 @@ var whtmlPageStartTag = `<!doctype html>
   <link rel="stylesheet" type="text/css" href="css/open-sans.css">
   <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
   <link rel="stylesheet" type="text/css" href="css/normalize.css" />
+  <link rel="stylesheet" type="text/css" href="css/lightbox.css" />
   <link rel="stylesheet" type="text/css" href="css/style.css" />
 </head>
 <body>
