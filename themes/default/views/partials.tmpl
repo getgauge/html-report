@@ -9,6 +9,7 @@
     <link rel="stylesheet" type="text/css" href="{{(toPath .BasePath "css/open-sans.css")}}">
     <link rel="stylesheet" type="text/css" href="{{(toPath .BasePath "css/font-awesome.css")}}">
     <link rel="stylesheet" type="text/css" href="{{(toPath .BasePath "css/normalize.css")}}" />
+    <link rel="stylesheet" type="text/css" href="{{(toPath .BasePath "css/lightbox.css")}}" />
     <link rel="stylesheet" type="text/css" href="{{(toPath .BasePath "css/style.css")}}" />
   </head>
   <body>
@@ -634,12 +635,8 @@
 
 /* Load javascript in the end */
 {{define "htmlPageEndWithJS"}}
-    <script type="text/javascript">
-      var loadingImage = "{{(toPath .BasePath "images/loading.gif")}}";
-      var closeButton = "{{(toPath .BasePath "images/close.gif")}}";
-    </script>
-    <script src="{{(toPath .BasePath "js/lightbox.js")}}"></script>
-    <script src="{{(toPath .BasePath "js/jquery-3.1.0.min.js")}}" type="text/javascript"></script>
+    <script src="{{(toPath .BasePath "js/jquery-3.8.0.min.js")}}" type="text/javascript"></script>
+    <script src="{{(toPath .BasePath "js/lightbox.min.js")}}" type="text/javascript"></script>
     <script src="{{(toPath .BasePath "js/auto-complete.min.js")}}" type="text/javascript"></script>
     <script src="{{(toPath .BasePath "js/clipboard.min.js")}}" type="text/javascript"></script>
     <script src="{{(toPath .BasePath "js/search_index.js")}}" type="text/javascript"></script>
