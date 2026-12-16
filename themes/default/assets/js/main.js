@@ -481,7 +481,7 @@ var initializers = {
         });
     },
     "initializeClipboard": function () {
-        new Clipboard('.clipboard-btn');
+        new ClipboardJS('.clipboard-btn');
     },
     "drawPieChart": function () {
         var results = $("#pie-chart").data("results").split(",").map(Number);
